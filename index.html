@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3a2468">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-itunes-app" content="app-id=6847573343">
+    <title>Driftmallow — Snow Kart</title>
+    <meta name="description" content="Driftmallow — Snow Kart is a portrait snow race. Draw a line, choose gold or blue, then light the lanterns you placed. Twelve stages, three regions, free on iPhone and iPad.">
+    <style>
+        :root {
+            --snow: #f6f1ff;
+            --lilac: #efe4ff;
+            --cream: #fff8ea;
+            --ink: #2a1848;
+            --ink-soft: #5c4b78;
+            --plum: #3a2468;
+            --plum-deep: #241447;
+            --road: #4a2f86;
+            --gold: #ffc83a;
+            --gold-deep: #e0a20a;
+            --red: #e23d4a;
+            --pink: #ff8fba;
+            --blue: #4c8dff;
+            --shield: #355dff;
+            --pine: #1f8a55;
+            --white: #fffdfb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next Rounded", "Arial Rounded MT Bold", "Avenir Next", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background-color: var(--lilac);
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.95) 0 2px, transparent 2.6px),
+                radial-gradient(circle at 86% 0%, rgba(255, 200, 58, 0.45), transparent 32%),
+                radial-gradient(circle at 100% 48%, rgba(76, 141, 255, 0.2), transparent 28%),
+                radial-gradient(circle at 0% 80%, rgba(226, 61, 74, 0.12), transparent 26%),
+                linear-gradient(180deg, #f8f4ff 0%, #efe4ff 42%, #f7f2ff 100%);
+            background-size: 26px 26px, auto, auto, auto, auto;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #ffd56a; color: var(--plum-deep); }
+
+        img, svg { display: block; max-width: 100%; }
+
+        a { color: var(--shield); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--cream);
+            color: var(--plum);
+            padding: 8px 12px;
+            border-radius: 999px;
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(246, 241, 255, 0.9);
+            border-bottom: 2px solid rgba(58, 36, 104, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--plum);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            min-width: 0;
+        }
+
+        .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 800;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .nav-links a { color: var(--plum); text-decoration: none; }
+        .nav-links a:hover { color: var(--red); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 999px;
+            border: 0;
+            box-shadow: 0 5px 0 var(--gold-deep);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            color: var(--plum-deep);
+            background: linear-gradient(180deg, #ffe58a, var(--gold));
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translateY(1px); box-shadow: 0 4px 0 var(--gold-deep); }
+        .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--gold-deep); }
+
+        .btn-cream {
+            background: var(--cream);
+            color: var(--plum);
+            box-shadow: 0 5px 0 rgba(42, 24, 72, 0.16);
+        }
+
+        .nav .btn { padding: 8px 14px; font-size: 0.82rem; }
+
+        .hero { padding: 34px 22px 8px; }
+
+        .hero-grid {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.78fr);
+            gap: 36px;
+            align-items: center;
+        }
+
+        .hero-grid > *,
+        .laps > *,
+        .regions > *,
+        .modes > *,
+        .split > * { min-width: 0; }
+
+        .kicker {
+            display: inline-block;
+            background: var(--white);
+            color: var(--red);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 6px 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 rgba(226, 61, 74, 0.12);
+        }
+
+        h1, h2, h3 { line-height: 1.05; }
+
+        .wordmark {
+            font-size: clamp(2.7rem, 6.4vw, 4.8rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            color: var(--white);
+            -webkit-text-stroke: 6px var(--plum);
+            paint-order: stroke fill;
+            text-shadow: 0 6px 0 rgba(36, 20, 71, 0.18);
+            margin-bottom: 8px;
+        }
+
+        .ribbon {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 6px 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 0 #b42334;
+        }
+
+        .lede {
+            max-width: 38rem;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .text-link {
+            color: var(--plum);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 1px;
+        }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+        .pills li {
+            background: var(--white);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--plum);
+        }
+
+        .screen {
+            background: linear-gradient(180deg, #f4ecff 0%, #ffd4e8 58%, #efe6ff 100%);
+            border: 8px solid var(--white);
+            border-radius: 36px;
+            box-shadow: 0 16px 0 rgba(36, 20, 71, 0.08), 0 28px 40px rgba(58, 36, 104, 0.14);
+            padding: 14px 14px 16px;
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .hud span {
+            background: var(--cream);
+            color: var(--plum);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .hud span.place {
+            background: var(--gold);
+        }
+
+        .track { width: 100%; height: auto; }
+
+        .hint {
+            margin-top: 8px;
+            background: var(--cream);
+            color: var(--plum);
+            text-align: center;
+            font-weight: 800;
+            border-radius: 999px;
+            padding: 8px 12px;
+        }
+
+        .caption {
+            max-width: 1100px;
+            margin: 12px auto 0;
+            color: var(--ink-soft);
+            font-weight: 800;
+            font-size: 0.92rem;
+            padding: 0 22px;
+        }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 28px 22px 64px; }
+
+        section { margin-top: 28px; }
+
+        .panel {
+            background: var(--white);
+            border-radius: 28px;
+            box-shadow: 0 10px 0 rgba(58, 36, 104, 0.06);
+            padding: 22px;
+        }
+
+        .panel.plum {
+            background: linear-gradient(180deg, #4a2f86, #2d1b58);
+            color: var(--cream);
+        }
+
+        .section-head { max-width: 40rem; margin-bottom: 16px; }
+
+        h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 8px; color: var(--plum); }
+
+        .panel.plum h2,
+        .panel.plum .section-head p { color: var(--cream); }
+
+        .section-head p, .panel > p { font-weight: 700; color: var(--ink-soft); }
+
+        .laps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .lap {
+            border-radius: 22px;
+            padding: 16px;
+            min-width: 0;
+            background: rgba(255, 248, 234, 0.12);
+            border: 2px solid rgba(255, 248, 234, 0.18);
+        }
+
+        .lap b {
+            display: block;
+            margin: 8px 0 4px;
+            font-size: 1.25rem;
+            color: var(--cream);
+        }
+
+        .lap p { color: rgba(255, 248, 234, 0.86); font-weight: 700; font-size: 0.95rem; }
+
+        .badge {
+            display: inline-grid;
+            place-items: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: var(--plum-deep);
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 12px;
+        }
+
+        .hold {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .hold i {
+            display: grid;
+            place-items: center;
+            height: 64px;
+            border-radius: 18px;
+            background: var(--cream);
+            color: var(--plum);
+            font-style: normal;
+            font-weight: 800;
+        }
+
+        .regions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .region {
+            border-radius: 24px;
+            padding: 16px;
+            min-height: 180px;
+            color: var(--plum-deep);
+        }
+
+        .region h3 { font-size: 1.35rem; margin: 8px 0; }
+        .region p { font-weight: 700; }
+
+        .region.vale { background: linear-gradient(160deg, #e7fff4, #d7ecff); }
+        .region.orchard { background: linear-gradient(160deg, #ffe4f1, #ffe8c7); }
+        .region.sound { background: linear-gradient(160deg, #d9e6ff, #efe4ff); color: var(--plum); }
+
+        .mini { width: 100%; height: 72px; }
+
+        .split {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 12px;
+        }
+
+        .stage-list { list-style: none; display: grid; gap: 8px; }
+
+        .stage-list li {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: center;
+            background: rgba(255, 248, 234, 0.1);
+            border-radius: 16px;
+            padding: 10px;
+        }
+
+        .stage-list strong { display: block; color: var(--cream); }
+        .stage-list span { color: var(--gold); font-weight: 800; font-size: 0.85rem; }
+
+        .brief { display: grid; gap: 10px; }
+
+        .step {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: start;
+        }
+
+        .step b { display: block; }
+        .step p { color: var(--ink-soft); font-weight: 700; }
+
+        .modes {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .mode h3 { font-size: 1.3rem; margin: 8px 0 6px; color: var(--plum); }
+        .mode p { font-weight: 700; color: var(--ink-soft); }
+        .mode.rally { background: var(--gold); }
+        .mode.rally p { color: var(--plum); }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .stats li {
+            background: var(--snow);
+            border-radius: 16px;
+            padding: 12px;
+        }
+
+        .stats b { display: block; color: var(--plum); }
+        .stats span {
+            display: block;
+            margin-top: 2px;
+            color: var(--ink-soft);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .fine {
+            margin-top: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            max-width: 48rem;
+        }
+
+        .fine a { font-weight: 800; }
+
+        .close {
+            margin-top: 28px;
+            background: linear-gradient(120deg, #ff8fba, #ffc83a 55%, #7eb6ff);
+            border-radius: 28px;
+            padding: 26px 24px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .close h2 { color: var(--plum-deep); }
+        .close p { font-weight: 800; max-width: 36rem; margin-top: 6px; color: var(--plum); }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 8px 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--plum);
+            font-weight: 800;
+        }
+
+        footer a { color: var(--plum); text-decoration: none; }
+        footer a:hover { border-bottom: 2px solid var(--plum); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid, .controls, .regions, .split, .modes { grid-template-columns: minmax(0, 1fr); }
+            .laps { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .nav-links .quiet { display: none; }
+            .close { flex-direction: column; align-items: flex-start; }
+            .hero, .nav, main, footer, .caption { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.92rem; gap: 8px; }
+            .brand svg { width: 36px; height: 36px; }
+            .nav-links { gap: 10px; }
+            .nav .btn { padding: 7px 12px; font-size: 0.75rem; }
+            .wordmark { font-size: 2.6rem; -webkit-text-stroke-width: 4px; }
+            .lede, .caption, .fine, .lap p, .region p { overflow-wrap: anywhere; }
+            .panel, .close { padding: 18px 16px; }
+            .btn { white-space: normal; text-align: center; }
+            .nav .btn { white-space: nowrap; }
+            .stats { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn:hover, .btn:active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="18" fill="#3a2468"/>
+                    <circle cx="32" cy="24" r="10" fill="#fff6ea"/>
+                    <path d="M24 22h16" stroke="#e23d4a" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="28" cy="24" r="1.3" fill="#2a1848"/>
+                    <circle cx="36" cy="24" r="1.3" fill="#2a1848"/>
+                    <path d="M29 28c1.2 1.4 4.6 1.4 6 0" fill="none" stroke="#e23d4a" stroke-width="1.4" stroke-linecap="round"/>
+                    <rect x="16" y="36" width="32" height="16" rx="8" fill="#e23d4a"/>
+                    <rect x="28" y="36" width="8" height="16" fill="#ffc83a"/>
+                    <circle cx="22" cy="50" r="5" fill="#2a1848"/>
+                    <circle cx="42" cy="50" r="5" fill="#2a1848"/>
+                    <circle cx="22" cy="50" r="2" fill="#ffc83a"/>
+                    <circle cx="42" cy="50" r="2" fill="#ffc83a"/>
+                </svg>
+                Driftmallow
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="#laps">How to race</a>
+                <a class="quiet" href="#regions">Courses</a>
+                <a class="quiet" href="#modes">Modes</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/driftmallow-snow-kart/id6847573343?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <p class="kicker">Drift, race &amp; light lanterns</p>
+                <h1 class="wordmark">Driftmallow</h1>
+                <p class="ribbon">Snow Kart</p>
+                <p class="lede">Pick a kart and carve a line through the snow. In Ribbon Rally the first lap draws the path, the second lap changes it, and the last lap sends you after the lanterns you placed — while you race for first.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://apps.apple.com/us/app/driftmallow-snow-kart/id6847573343?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    <a class="text-link" href="privacy.html">Privacy</a>
+                </div>
+                <ul class="pills">
+                    <li>Free</li>
+                    <li>Racing</li>
+                    <li>Ages 13+</li>
+                    <li>English</li>
+                    <li>iPhone &amp; iPad</li>
+                    <li>Portrait</li>
+                </ul>
+            </div>
+            <figure class="screen">
+                <div class="hud" aria-hidden="true">
+                    <span>LAP 2/3</span>
+                    <span>WEAVE</span>
+                    <span class="place">2ND OF 4</span>
+                </div>
+                <svg class="track" viewBox="0 0 280 430" role="img" aria-label="A portrait snow circuit. A red kart follows a purple road between candy-cane rails, with a gold gate and a blue gate ahead.">
+                    <defs>
+                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#f7f2ff"/>
+                            <stop offset="0.55" stop-color="#ffd6ea"/>
+                            <stop offset="1" stop-color="#efe6ff"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="280" height="430" rx="22" fill="url(#sky)"/>
+                    <circle cx="46" cy="54" r="16" fill="#fff" opacity="0.8"/>
+                    <circle cx="230" cy="88" r="10" fill="#fff" opacity="0.75"/>
+                    <path d="M36 300c28-8 40-36 28-62" fill="none" stroke="#1f8a55" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M28 286l16-28 16 28" fill="#1f8a55"/>
+                    <path d="M248 250c-6-30 8-48 4-70" fill="none" stroke="#1f8a55" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M238 230l18-24 14 26" fill="#248f58"/>
+                    <path d="M150 20 C 250 70, 250 150, 176 190 C 90 236, 40 250, 78 330 C 104 386, 196 360, 210 410" fill="none" stroke="#4a2f86" stroke-width="54" stroke-linecap="round"/>
+                    <path d="M150 20 C 250 70, 250 150, 176 190 C 90 236, 40 250, 78 330 C 104 386, 196 360, 210 410" fill="none" stroke="#fff6ea" stroke-width="3" stroke-dasharray="12 14" stroke-linecap="round"/>
+                    <g fill="#e23d4a">
+                        <circle cx="118" cy="78" r="7"/><circle cx="132" cy="86" r="7"/>
+                        <circle cx="214" cy="132" r="7"/><circle cx="226" cy="146" r="7"/>
+                        <circle cx="132" cy="214" r="7"/><circle cx="118" cy="228" r="7"/>
+                        <circle cx="70" cy="292" r="7"/><circle cx="58" cy="308" r="7"/>
+                        <circle cx="132" cy="360" r="7"/><circle cx="148" cy="372" r="7"/>
+                    </g>
+                    <g fill="#fff">
+                        <circle cx="124" cy="74" r="7"/><circle cx="138" cy="82" r="7"/>
+                        <circle cx="220" cy="128" r="7"/><circle cx="232" cy="142" r="7"/>
+                        <circle cx="138" cy="210" r="7"/><circle cx="124" cy="224" r="7"/>
+                        <circle cx="76" cy="288" r="7"/><circle cx="64" cy="304" r="7"/>
+                        <circle cx="138" cy="356" r="7"/><circle cx="154" cy="368" r="7"/>
+                    </g>
+                    <g>
+                        <path d="M168 150 h28 v6 a14 14 0 0 1 -28 0 z" fill="#ffc83a"/>
+                        <path d="M168 150 v-16 h28 v16" fill="none" stroke="#ffc83a" stroke-width="4"/>
+                        <path d="M196 214 h26 v6 a13 13 0 0 1 -26 0 z" fill="#4c8dff"/>
+                        <path d="M196 214 v-14 h26 v14" fill="none" stroke="#4c8dff" stroke-width="4"/>
+                    </g>
+                    <g>
+                        <circle cx="188" cy="96" r="10" fill="#ffc83a"/>
+                        <circle cx="188" cy="96" r="5" fill="#fff6ea"/>
+                        <rect x="186" y="104" width="4" height="10" rx="2" fill="#e0a20a"/>
+                    </g>
+                    <g transform="translate(92 318) rotate(-18)">
+                        <ellipse cx="0" cy="16" rx="26" ry="8" fill="rgba(36,20,71,0.15)"/>
+                        <rect x="-20" y="-8" width="40" height="28" rx="12" fill="#e23d4a"/>
+                        <rect x="-5" y="-8" width="10" height="28" fill="#ffc83a"/>
+                        <rect x="-24" y="4" width="48" height="7" rx="3" fill="#fff"/>
+                        <circle cx="-16" cy="18" r="7" fill="#241447"/>
+                        <circle cx="16" cy="18" r="7" fill="#241447"/>
+                        <polygon points="0,-18 9,-4 -9,-4" fill="#1f8a55"/>
+                        <rect x="-2" y="-6" width="4" height="8" fill="#7d4a12"/>
+                    </g>
+                </svg>
+                <p class="hint">Gold: boost · Blue: shield</p>
+            </figure>
+        </div>
+    </section>
+    <p class="caption">Twelve stages, three regions, and up to 36 stars. The line you drive is the line you have to follow.</p>
+
+    <main id="content">
+        <section id="laps" class="panel plum">
+            <div class="section-head">
+                <h2>Three laps, one line.</h2>
+                <p>Ribbon Rally is a three-lap race in a field of four. The turn you take now is the gate you meet later. No account is required to start.</p>
+            </div>
+            <div class="laps">
+                <article class="lap">
+                    <span class="badge">TRACE</span>
+                    <b>Lap 1 draws it</b>
+                    <p>Drive between the posts and mark your line. On First thread, that line is what sets the gold gates.</p>
+                </article>
+                <article class="lap">
+                    <span class="badge">WEAVE</span>
+                    <b>Lap 2 changes it</b>
+                    <p>Take gold for a burst of speed, or cross to blue for a shield. Switch colors to build a streak.</p>
+                </article>
+                <article class="lap">
+                    <span class="badge">LIGHT</span>
+                    <b>Lap 3 chases it</b>
+                    <p>When the lanterns appear, follow your own choices back around the course and collect them while you race for first.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="controls" id="drive">
+            <article class="panel">
+                <p class="kicker">Hands</p>
+                <h2>Hold, release, tap.</h2>
+                <p>Hold either side of the screen to steer. Release a charged drift to boost, then tap your item to use it. Races are portrait on iPhone and iPad. The home screen labels the control Touch.</p>
+                <div class="hold" aria-hidden="true">
+                    <i>Hold left</i>
+                    <i>Hold right</i>
+                </div>
+            </article>
+            <article class="panel">
+                <p class="kicker">First thread</p>
+                <h3>The opening card</h3>
+                <div class="brief">
+                    <div class="step">
+                        <span class="badge">1</span>
+                        <div>
+                            <b>Trace</b>
+                            <p>Your line sets the gold gates. The goal on this card is to light 1 lantern.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="badge">2</span>
+                        <div>
+                            <b>Weave</b>
+                            <p>Gold boosts. Blue mirrors and protects. Charge a gate with a drift or a boost.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="badge">3</span>
+                        <div>
+                            <b>Light</b>
+                            <p>Follow the side you picked on lap 2. The bonus line asks you to charge 2 gates and win the race.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="regions">
+            <div class="section-head">
+                <h2>Three regions, twelve stages.</h2>
+                <p>Snowbell Vale, Toffee Orchard, and Aurora Sound. The rally map opens on Vale, lists four stages there, and counts stars out of 36.</p>
+            </div>
+            <div class="regions">
+                <article class="region vale">
+                    <svg class="mini" viewBox="0 0 220 72" aria-hidden="true">
+                        <path d="M30 62 L48 22 L66 62 Z" fill="#1f8a55"/>
+                        <path d="M58 62 L80 16 L102 62 Z" fill="#187a49"/>
+                        <rect x="76" y="16" width="6" height="10" fill="#ffc83a"/>
+                        <path d="M20 64 H200" stroke="#4a2f86" stroke-width="8" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Snowbell Vale</h3>
+                    <p>Region 1 of 3, shown at 341 m. Pines, candy rails, and the first four stage names.</p>
+                </article>
+                <article class="region orchard">
+                    <svg class="mini" viewBox="0 0 220 72" aria-hidden="true">
+                        <rect x="36" y="28" width="28" height="22" rx="4" fill="#e23d4a"/>
+                        <path d="M36 28 h28 l-4-8 h-20 z" fill="#ffc83a"/>
+                        <ellipse cx="110" cy="40" rx="22" ry="14" fill="#fff"/>
+                        <rect x="96" y="28" width="28" height="8" rx="3" fill="#ff8fba"/>
+                        <circle cx="168" cy="36" r="12" fill="#ff8fba"/>
+                        <path d="M20 64 H200" stroke="#4a2f86" stroke-width="8" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Toffee Orchard</h3>
+                    <p>The second region in the tour. Later screens warm up into pink snow, cocoa, and wrapped presents.</p>
+                </article>
+                <article class="region sound">
+                    <svg class="mini" viewBox="0 0 220 72" aria-hidden="true">
+                        <path d="M20 40c30-20 50 10 80-6 28-14 40 8 70 0" fill="none" stroke="#4c8dff" stroke-width="4"/>
+                        <path d="M40 48c24-16 40 8 64-4 22-10 36 6 60 2" fill="none" stroke="#7d6bff" stroke-width="3"/>
+                        <circle cx="170" cy="22" r="4" fill="#ffc83a"/>
+                        <circle cx="60" cy="18" r="3" fill="#fff"/>
+                        <path d="M20 64 H200" stroke="#24356e" stroke-width="8" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Aurora Sound</h3>
+                    <p>The third region. The last course in the store screens is a deep-blue night lap.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="split" id="vale">
+            <article class="panel plum">
+                <div class="section-head">
+                    <h2>Vale, in order.</h2>
+                    <p>The map header reads Ribbon Rally, Snowbell Vale. Each row is a stage. The trophy on that screen counts toward 36.</p>
+                </div>
+                <ol class="stage-list">
+                    <li><span class="badge">01</span><div><strong>First thread</strong><span>1 lantern</span></div></li>
+                    <li><span class="badge">02</span><div><strong>Snowball rush</strong><span>Clear race 1</span></div></li>
+                    <li><span class="badge">03</span><div><strong>Quiet tracks</strong><span>Clear race 2</span></div></li>
+                    <li><span class="badge">04</span><div><strong>Bell tower</strong><span>Clear race 3</span></div></li>
+                </ol>
+            </article>
+            <article class="panel">
+                <p class="kicker">After the flag</p>
+                <h2>Stars, points, a copied route.</h2>
+                <p>A clear can show your place, your time, lanterns, a gate-charge bonus, best streak, and shields used. One result card on the store reads first place, lanterns 6/1, a best streak of 6, plus 30 race points and 3 stars.</p>
+                <p style="margin-top:10px">Those points are how the Snow Sleigh unlocks. Charms unlock along the way. The same card offers Copy route, which is how a finished rally becomes a postcard.</p>
+                <p style="margin-top:10px">Before the race, the stage card lets you choose a kart. The home grid already shows a few, including a red tree kart and a cocoa-cup kart. The spool on First thread is Plain spool, standard race rules.</p>
+            </article>
+        </section>
+
+        <section id="modes">
+            <div class="section-head">
+                <h2>Four ways onto the snow.</h2>
+                <p>The home screen leads with Ribbon Rally, then Classic and Friends. Postcard lives on the rally map.</p>
+            </div>
+            <div class="modes">
+                <article class="panel mode rally">
+                    <p class="kicker">Main</p>
+                    <h3>Ribbon Rally</h3>
+                    <p>Twelve stages across the three regions. Light the lanterns, hit the bonus, and fill the star count up to 36.</p>
+                </article>
+                <article class="panel mode">
+                    <p class="kicker">Quick</p>
+                    <h3>Classic</h3>
+                    <p>A short race against computer rivals. Same portrait steering, no account screen in the listing.</p>
+                </article>
+                <article class="panel mode">
+                    <p class="kicker">Together</p>
+                    <h3>Friends</h3>
+                    <p>Create an online room for up to four racers. The listing still says no account is required.</p>
+                </article>
+            </div>
+            <article class="panel" style="margin-top:12px">
+                <p class="kicker">Offline</p>
+                <h3>Race a postcard</h3>
+                <p>Finish a rally to make your first code, then send it to a friend. They trace your route across three laps. The postcard screen says no account and no live connection are needed.</p>
+            </article>
+        </section>
+
+        <section id="facts" class="panel">
+            <div class="section-head">
+                <h2>Free, in English, in portrait.</h2>
+                <p>Version 1.0.0 is the build these pages describe. The App Store privacy label says the developer does not collect data from the app.</p>
+            </div>
+            <ul class="stats">
+                <li><b>Free</b><span>Price</span></li>
+                <li><b>Racing</b><span>Category</span></li>
+                <li><b>13+</b><span>Age rating</span></li>
+                <li><b>English</b><span>Language</span></li>
+                <li><b>1.0.0</b><span>Version</span></li>
+                <li><b>151.2 MB</b><span>Size</span></li>
+                <li><b>iOS 15.0+</b><span>Requires</span></li>
+                <li><b>iPad</b><span>Designed for</span></li>
+                <li><b>Not required</b><span>Account</span></li>
+                <li><b>Off</b><span>Game Center</span></li>
+                <li><b>Not collected</b><span>Privacy label</span></li>
+                <li><b>Not verified</b><span>macOS</span></li>
+            </ul>
+            <p class="fine">Made for iPhone and iPad. The store page also lists iPod touch, Mac with Apple silicon on macOS 12 or later, and Apple Vision, and it says the app is not verified for macOS. The age details name frequent contests and infrequent cartoon or fantasy violence. The <a href="privacy.html">privacy policy</a> covers laps, stars, postcard codes, and the online room.</p>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>Draw it, then chase it.</h2>
+                <p>Twelve stages, a gold gate and a blue gate, and lanterns that only exist because you placed them.</p>
+            </div>
+            <a class="btn" href="https://apps.apple.com/us/app/driftmallow-snow-kart/id6847573343?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <span>Driftmallow — Snow Kart</span>
+        <span>© LOOWZ</span>
+        <a href="privacy.html">Privacy</a>
+    </footer>
+</body>
+</html>

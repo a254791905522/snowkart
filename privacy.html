@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3a2468">
+    <meta name="color-scheme" content="light">
+    <title>Privacy — Driftmallow Snow Kart</title>
+    <meta name="description" content="Privacy policy for Driftmallow — Snow Kart version 1.0.0. The App Store label says data is not collected. No account is required. Postcard codes work offline.">
+    <style>
+        :root {
+            --snow: #f6f1ff;
+            --lilac: #efe4ff;
+            --cream: #fff8ea;
+            --ink: #2a1848;
+            --ink-soft: #5c4b78;
+            --plum: #3a2468;
+            --plum-deep: #241447;
+            --gold: #ffc83a;
+            --gold-deep: #e0a20a;
+            --red: #e23d4a;
+            --blue: #4c8dff;
+            --white: #fffdfb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next Rounded", "Arial Rounded MT Bold", "Avenir Next", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background-color: var(--lilac);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95) 0 2px, transparent 2.6px),
+                radial-gradient(circle at 90% 0%, rgba(255, 200, 58, 0.35), transparent 30%),
+                radial-gradient(circle at 0% 70%, rgba(76, 141, 255, 0.16), transparent 28%),
+                linear-gradient(180deg, #f8f4ff 0%, #efe4ff 50%, #f7f2ff 100%);
+            background-size: 26px 26px, auto, auto, auto;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #ffd56a; color: var(--plum-deep); }
+
+        svg { display: block; }
+
+        a { color: #2f54e0; }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--cream);
+            color: var(--plum);
+            padding: 8px 12px;
+            border-radius: 999px;
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(246, 241, 255, 0.9);
+            border-bottom: 2px solid rgba(58, 36, 104, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--plum);
+            font-weight: 800;
+            min-width: 0;
+        }
+
+        .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 800;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a { color: var(--plum); text-decoration: none; }
+        .nav-links a:hover { color: var(--red); }
+        .nav-links a[aria-current="page"] { color: var(--red); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 999px;
+            box-shadow: 0 5px 0 var(--gold-deep);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            color: var(--plum-deep);
+            background: linear-gradient(180deg, #ffe58a, var(--gold));
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translateY(1px); box-shadow: 0 4px 0 var(--gold-deep); }
+        .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--gold-deep); }
+
+        .nav .btn { padding: 8px 14px; font-size: 0.82rem; }
+
+        .sheet {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 28px 22px 48px;
+        }
+
+        .result {
+            background: linear-gradient(180deg, #4a2f86, #2a1658);
+            color: var(--cream);
+            border-radius: 32px;
+            padding: 28px 24px 22px;
+            box-shadow: 0 14px 0 rgba(36, 20, 71, 0.1);
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.02;
+            margin: 8px 0 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .deck { font-weight: 700; font-size: 1.05rem; color: rgba(255, 248, 234, 0.92); }
+
+        .when {
+            display: inline-block;
+            margin-top: 14px;
+            background: var(--gold);
+            color: var(--plum-deep);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .readouts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 18px;
+            list-style: none;
+        }
+
+        .readouts li {
+            background: var(--cream);
+            color: var(--plum);
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .readouts b { display: block; font-size: 0.95rem; }
+        .readouts span { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+
+        .road {
+            list-style: none;
+            margin-top: 22px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .gate {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 14px;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 8px 0 rgba(58, 36, 104, 0.05);
+        }
+
+        .gate:nth-child(odd) {
+            background: var(--plum);
+            color: var(--cream);
+        }
+
+        .num {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--gold);
+            color: var(--plum-deep);
+            font-weight: 800;
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 4px;
+        }
+
+        .gate:nth-child(odd) .tag { color: var(--gold); }
+
+        h2 { font-size: 1.45rem; color: var(--plum); margin-bottom: 8px; line-height: 1.15; }
+
+        .gate:nth-child(odd) h2 { color: var(--cream); }
+
+        .gate p { font-weight: 650; color: var(--ink-soft); margin-bottom: 10px; }
+        .gate:nth-child(odd) p { color: rgba(255, 248, 234, 0.9); }
+        .gate p:last-child { margin-bottom: 0; }
+        .gate a { font-weight: 800; }
+        .gate:nth-child(odd) a { color: #ffe58a; }
+
+        .foot-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .back {
+            color: var(--plum);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        footer {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 4px 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--plum);
+            font-weight: 800;
+        }
+
+        footer a { color: var(--plum); text-decoration: none; }
+        footer a:hover { border-bottom: 2px solid var(--plum); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+            .readouts { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .nav, .sheet, footer { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.92rem; gap: 8px; }
+            .brand svg { width: 36px; height: 36px; }
+            .nav-links { gap: 10px; }
+            .nav .btn { padding: 7px 12px; font-size: 0.75rem; }
+            h1, .deck, .gate p { overflow-wrap: anywhere; }
+            .result, .gate { padding: 18px 16px; }
+            .gate { grid-template-columns: minmax(0, 1fr); }
+            .readouts { grid-template-columns: 1fr; }
+            .foot-row .btn { white-space: normal; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn:hover, .btn:active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="18" fill="#3a2468"/>
+                    <circle cx="32" cy="24" r="10" fill="#fff6ea"/>
+                    <path d="M24 22h16" stroke="#e23d4a" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="28" cy="24" r="1.3" fill="#2a1848"/>
+                    <circle cx="36" cy="24" r="1.3" fill="#2a1848"/>
+                    <path d="M29 28c1.2 1.4 4.6 1.4 6 0" fill="none" stroke="#e23d4a" stroke-width="1.4" stroke-linecap="round"/>
+                    <rect x="16" y="36" width="32" height="16" rx="8" fill="#e23d4a"/>
+                    <rect x="28" y="36" width="8" height="16" fill="#ffc83a"/>
+                    <circle cx="22" cy="50" r="5" fill="#2a1848"/>
+                    <circle cx="42" cy="50" r="5" fill="#2a1848"/>
+                    <circle cx="22" cy="50" r="2" fill="#ffc83a"/>
+                    <circle cx="42" cy="50" r="2" fill="#ffc83a"/>
+                </svg>
+                Driftmallow
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Overview</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/driftmallow-snow-kart/id6847573343?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="sheet" id="content">
+        <header class="result">
+            <p class="eyebrow">Version 1.0.0</p>
+            <h1>No name on the starting grid.</h1>
+            <p class="deck">This policy covers Driftmallow — Snow Kart and the two pages on this site. It follows the current listing: a portrait snow race, postcard codes that work without a live connection, an online room of up to four, and an App Store privacy label that says data is not collected.</p>
+            <p class="when">17 December 2026</p>
+            <ul class="readouts">
+                <li><b>Not collected</b><span>Store label</span></li>
+                <li><b>No account</b><span>To start</span></li>
+                <li><b>Offline</b><span>Postcard</span></li>
+                <li><b>Off</b><span>Game Center</span></li>
+            </ul>
+        </header>
+
+        <ol class="road">
+            <li class="gate" id="laps">
+                <span class="num">01</span>
+                <div>
+                    <p class="tag">On the track</p>
+                    <h2>Trace, weave, light</h2>
+                    <p>You hold either side of the screen to steer, release a charged drift to boost, and tap an item when you have one. Ribbon Rally is three laps in a field of four. Lap one draws a path between the posts, and that line sets the gold gates. Lap two is the choice: gold is a burst of speed, blue is a shield, and switching colors builds a streak. The First thread card in Snowbell Vale also says gold boosts, blue mirrors and protects, and the light lap follows the side you picked on lap two. Lap three sends you back around your own lanterns.</p>
+                    <p>The HUD can show place, the lap, and a count for that lap’s job — trace, weave, or light. Those figures are the race talking to the driver. The listing does not describe a sign-in that would hang the line on a name.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="results">
+                <span class="num">02</span>
+                <div>
+                    <p class="tag">After the flag</p>
+                    <h2>Stars, points, the sleigh</h2>
+                    <p>A cleared stage can show place, time, lanterns, a note for gates you charged, best streak, and shields used. One store result reads first place, lanterns 6/1, a bonus for charging two gates, a best streak of 6, shields used 0, plus 30 race points and 3 stars. The rally map counts stars toward 36 across 12 stages. Race points are what the listing uses to unlock the Snow Sleigh. Charms are named as unlocks. Choose kart sits on the stage card before you roll.</p>
+                    <p>None of that is described as a profile you log into. If the app remembers a star, a point total, a spool, or the kart you picked, that memory stays with the installation on the device.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="postcard">
+                <span class="num">03</span>
+                <div>
+                    <p class="tag">A code you pass on</p>
+                    <h2>Postcard, without a connection</h2>
+                    <p>The rally map opens a postcard. The screen says a friend can trace your route across three laps, and that no account and no live connection are required. The game makes the first code after you finish a rally. The result card has Copy route. Someone else types the code and opens the route.</p>
+                    <p>Handing over a code is your own step. The person who receives it can follow the route the code stands for. The listing does not describe a publisher mailbox of those codes. This website has no field to paste one into. A code you already gave someone lives with them, not in a support queue here.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="rooms">
+                <span class="num">04</span>
+                <div>
+                    <p class="tag">Two other doors</p>
+                    <h2>Classic rivals and a room of four</h2>
+                    <p>Classic is a quick race against computer rivals. Friends opens an online room for as many as four racers. Both sit on the home screen beside Ribbon Rally. The same listing says no account is required, and Game Center is not enabled on this version.</p>
+                    <p>An online room is still a live race, so the devices in it have to reach one another for that session. This policy does not add a saved friends list, a chat log, or the name of a matchmaking service, because the listing does not name them. It also does not pretend a multiplayer room is only a picture. The privacy label on the build you install is the statement that belongs to that build.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="label">
+                <span class="num">05</span>
+                <div>
+                    <p class="tag">The store line</p>
+                    <h2>Data not collected</h2>
+                    <p>On the App Store, the developer indicates that Driftmallow — Snow Kart does not collect data from the app. Apple shows that statement as the developer’s and says Apple has not verified it. “Data Not Collected” is about information from the app going to the developer. A star that never leaves the phone is a separate fact.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="absent">
+                <span class="num">06</span>
+                <div>
+                    <p class="tag">This build</p>
+                    <h2>What 1.0.0 does not describe</h2>
+                    <p>Version 1.0.0 does not describe an account, a shop, or an advertising network inside the game. This policy does not invent an analytics company to fill that silence. The home screen does include sound, a Touch control, and a Privacy button. Those are controls on the device.</p>
+                    <p>A later build that adds accounts, ads, or collection needs a replacement for this page. If the privacy label shipped with the installed build and this text ever part ways, the label on that build is the one attached to the software, and this page should be rewritten to match it.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="age">
+                <span class="num">07</span>
+                <div>
+                    <p class="tag">Rating</p>
+                    <h2>Ages 13+</h2>
+                    <p>Apple rates the game 13+. The rating details name frequent contests and infrequent cartoon or fantasy violence. The listing does not ask for a date of birth, a parent’s email, or an account before a race. Removing the game is a matter of deleting the app. Screen Time and Family Sharing, where you use them, are Apple’s settings.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="device">
+                <span class="num">08</span>
+                <div>
+                    <p class="tag">The install</p>
+                    <h2>Delete, backup, the store</h2>
+                    <p>There is no publisher archive of laps described for this version, so this policy does not set a retention period for one. Progress the app keeps, if it keeps any, lasts with that installation. Deleting the app removes the install in the ordinary way. An Apple backup is another copy, kept on Apple’s schedule, and this page cannot erase it.</p>
+                    <p>Downloads, updates, and refunds go to Apple. The game is free. It needs iOS 15.0 or later and is designed for iPad. The listing also names iPhone, iPod touch, Mac with Apple silicon on macOS 12 or later, and Apple Vision, and it says the app is not verified for macOS. Apple may process a download or a backup on Apple’s systems, including outside your country. The publisher is not described as reading that backup. Apple’s own privacy policy covers Apple’s copy.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="site">
+                <span class="num">09</span>
+                <div>
+                    <p class="tag">These pages</p>
+                    <h2>Two files, and when they change</h2>
+                    <p>The introduction and this policy are static files. There is no form, no comment box, and no place to submit a lap time or a postcard code. Opening a page is not the same thing as starting a race, and the game is not described as posting a board here. The host that delivers the files may record that a browser requested one. That record is not a Driftmallow account. The store text is in English. So is this policy.</p>
+                    <p>The date at the top belongs to this text, written for version 1.0.0. If a later build starts collecting data, showing ads, or opening accounts, this page will be replaced and the date will move with it.</p>
+                </div>
+            </li>
+
+            <li class="gate" id="ask">
+                <span class="num">10</span>
+                <div>
+                    <p class="tag">Support</p>
+                    <h2>Ask through the product page</h2>
+                    <p>Access, correction, and deletion matter for personal data a publisher actually holds. The label for this version says the developer does not collect data from the app, so there is no publisher file of your laps to search, export, or amend from here. A request about the game cannot delete an Apple device backup. That copy is Apple’s to handle.</p>
+                    <p>Where a law such as the GDPR applies, it applies to personal data a controller holds. This policy does not state a legal basis for advertising or analytics, because version 1.0.0 is not described as doing either.</p>
+                    <p>Questions about this policy can go through the support route on the App Store product page: <a href="https://apps.apple.com/us/app/driftmallow-snow-kart/id6847573343?uo=4">Driftmallow — Snow Kart</a>. Leave Apple ID passwords out of any message. The game is not described as having an account password to reset.</p>
+                </div>
+            </li>
+        </ol>
+
+        <div class="foot-row">
+            <a class="back" href="index.html">Back to the snow</a>
+            <a class="btn" href="https://apps.apple.com/us/app/driftmallow-snow-kart/id6847573343?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </div>
+    </main>
+
+    <footer>
+        <span>Driftmallow — Snow Kart</span>
+        <span>© LOOWZ</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>
